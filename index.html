@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diabetes Risk Checker</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-brand">
+      <span class="nav-icon">🩺</span>
+      <span class="nav-title">DiabetesCheck</span>
+    </div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">
+      <span class="theme-icon" id="themeIcon">🌙</span>
+    </button>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="home" aria-labelledby="heroHeading">
+    <div class="hero-bg-shapes" aria-hidden="true">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>🏥 Free Health Assessment</span>
+      </div>
+      <h1 id="heroHeading" class="hero-title">
+        Detect Diabetes via<br />
+        <span class="gradient-text">Health Form or Eye Scan</span>
+      </h1>
+      <p class="hero-subtitle">
+        Use our health questionnaire <em>or</em> upload a retinal fundus image for
+        AI-powered diabetic retinopathy screening — no sign-up, no data sent.
+      </p>
+      <div class="hero-stats" aria-label="Key statistics">
+        <div class="stat">
+          <span class="stat-value">2min</span>
+          <span class="stat-label">Quick Test</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-value">2-in-1</span>
+          <span class="stat-label">Methods</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-value">Private</span>
+          <span class="stat-label">No Data Sent</span>
+        </div>
+      </div>
+      <div class="hero-cta-group">
+        <a href="#eyeSection" class="btn btn-primary cta-btn" id="ctaEye" aria-label="Start retinal eye scan">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          Eye Scan
+        </a>
+        <a href="#assessment" class="btn btn-secondary cta-btn" id="ctaForm" aria-label="Start health form">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10"/></svg>
+          Health Form
+        </a>
+      </div>
+    </div>
+    <div class="hero-illustration" aria-hidden="true">
+      <div class="illustration-card">
+        <div class="illus-icon">👁️</div>
+        <div class="illus-text">
+          <strong>Retinal Scan</strong>
+          <span>AI-powered eye analysis</span>
+        </div>
+      </div>
+      <div class="illustration-card card-float">
+        <div class="illus-icon">🩸</div>
+        <div class="illus-text">
+          <strong>Blood Sugar</strong>
+          <span>Monitor your levels</span>
+        </div>
+      </div>
+      <div class="illustration-card">
+        <div class="illus-icon">🏃</div>
+        <div class="illus-text">
+          <strong>Activity</strong>
+          <span>Stay active daily</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TAB NAV ===== -->
+  <div class="tab-nav" id="tabNav" role="tablist" aria-label="Assessment method">
+    <button class="tab-btn active" id="tabHealth" role="tab" aria-selected="true" aria-controls="assessment" data-tab="health">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      Health Form
+    </button>
+    <button class="tab-btn" id="tabEye" role="tab" aria-selected="false" aria-controls="eyeSection" data-tab="eye">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      Retinal Eye Scan
+      <span class="tab-badge">AI</span>
+    </button>
+    <button class="tab-btn" id="tabSugar" role="tab" aria-selected="false" aria-controls="sugarSection" data-tab="sugar">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 4v4l3 3"/></svg>
+      Sugar Analyzer
+      <span class="tab-badge" style="background:linear-gradient(135deg,#dc2626,#f97316);">NEW</span>
+    </button>
+  </div>
+
+  <!-- ===== EYE ANALYSIS SECTION ===== -->
+  <section class="eye-section" id="eyeSection" aria-labelledby="eyeHeading" style="display:none;">
+    <div class="section-header">
+      <div class="eye-section-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Retinal Diabetic Screening
+      </div>
+      <h2 id="eyeHeading" class="section-title">Retinal Eye Image Analysis</h2>
+      <p class="section-subtitle">Upload a retinal fundus photograph — our image analysis engine detects diabetic retinopathy markers</p>
+    </div>
+
+    <!-- How it works -->
+    <div class="eye-how-it-works glass-card">
+      <h3 class="hiw-title">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        How Retinal Screening Works
+      </h3>
+      <div class="hiw-steps">
+        <div class="hiw-step">
+          <div class="hiw-step-num">1</div>
+          <div class="hiw-step-text">
+            <strong>Upload retinal image</strong>
+            <span>Fundus photo or retinal scan (JPG/PNG)</span>
+          </div>
+        </div>
+        <div class="hiw-arrow" aria-hidden="true">→</div>
+        <div class="hiw-step">
+          <div class="hiw-step-num">2</div>
+          <div class="hiw-step-text">
+            <strong>Pixel analysis</strong>
+            <span>Analyzes brightness, vascular patterns & lesion markers</span>
+          </div>
+        </div>
+        <div class="hiw-arrow" aria-hidden="true">→</div>
+        <div class="hiw-step">
+          <div class="hiw-step-num">3</div>
+          <div class="hiw-step-text">
+            <strong>DR grading report</strong>
+            <span>Returns a retinopathy grade with clinical recommendations</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload area -->
+    <div class="eye-upload-card glass-card" id="eyeUploadCard">
+      <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Click or drag and drop a retinal image to upload">
+        <div class="upload-icon-wrap" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+        </div>
+        <p class="upload-title">Drop retinal image here</p>
+        <p class="upload-sub">or <label for="eyeFileInput" class="upload-browse">browse files</label></p>
+        <p class="upload-hint">Supports JPG, PNG, WebP — max 10MB</p>
+        <input type="file" id="eyeFileInput" accept="image/jpeg,image/png,image/webp" aria-label="Upload retinal eye image" style="display:none;" />
+      </div>
+      <p class="upload-error" id="uploadError" role="alert" aria-live="polite"></p>
+    </div>
+
+    <!-- Preview + Canvas panel (hidden until image loaded) -->
+    <div class="eye-preview-panel glass-card hidden" id="eyePreviewPanel">
+      <div class="eye-preview-grid">
+        <!-- Original -->
+        <div class="eye-preview-col">
+          <p class="preview-col-label">📷 Original Image</p>
+          <div class="preview-img-wrap">
+            <img id="eyePreviewImg" src="" alt="Uploaded retinal image preview" />
+          </div>
+        </div>
+        <!-- Analysis overlay canvas -->
+        <div class="eye-preview-col">
+          <p class="preview-col-label">🔬 Analysis Overlay</p>
+          <div class="preview-img-wrap">
+            <canvas id="eyeCanvas" aria-label="Retinal analysis overlay"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="eye-preview-actions">
+        <button class="btn btn-primary" id="analyzeBtn" aria-label="Start retinal analysis">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Analyze Retina
+        </button>
+        <button class="btn btn-secondary" id="clearEyeBtn" aria-label="Clear uploaded image">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Eye Progress -->
+    <div class="eye-progress-wrap hidden" id="eyeProgressWrap" role="status" aria-label="Analyzing retinal image">
+      <div class="glass-card eye-progress-card">
+        <div class="eye-scan-anim" aria-hidden="true">
+          <div class="scan-circle"></div>
+          <div class="scan-line"></div>
+        </div>
+        <p class="eye-progress-title">Analyzing retinal image...</p>
+        <div class="eye-progress-steps" id="eyeProgressSteps">
+          <div class="ep-step" id="eps1"><span class="ep-dot"></span> Preprocessing image</div>
+          <div class="ep-step" id="eps2"><span class="ep-dot"></span> Detecting blood vessels</div>
+          <div class="ep-step" id="eps3"><span class="ep-dot"></span> Identifying lesion markers</div>
+          <div class="ep-step" id="eps4"><span class="ep-dot"></span> Grading retinopathy level</div>
+          <div class="ep-step" id="eps5"><span class="ep-dot"></span> Generating report</div>
+        </div>
+        <div class="progress-bar-track" style="margin-top:1rem;" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="eyeProgressTrack">
+          <div class="progress-bar-fill" id="eyeProgressFill"></div>
+        </div>
+        <p class="progress-pct" id="eyeProgressPct">0%</p>
+      </div>
+    </div>
+
+    <!-- Eye Result -->
+    <div class="eye-result hidden" id="eyeResult" aria-live="polite" aria-atomic="true">
+      <div class="section-header" style="margin-bottom:1.5rem;">
+        <h3 class="section-title" style="font-size:1.4rem;">Retinal Analysis Report</h3>
+      </div>
+      <div class="eye-result-grid">
+
+        <!-- DR Grade card -->
+        <div class="eye-grade-card glass-card" id="eyeGradeCard">
+          <div class="eye-grade-icon" id="eyeGradeIcon" aria-hidden="true">👁️</div>
+          <div class="eye-grade-label">Diabetic Retinopathy Grade</div>
+          <div class="eye-grade-value" id="eyeGradeValue">—</div>
+          <div class="eye-grade-sub" id="eyeGradeSub">—</div>
+          <div class="eye-confidence-wrap">
+            <span class="eye-conf-label">Confidence</span>
+            <div class="eye-conf-bar-track">
+              <div class="eye-conf-bar-fill" id="eyeConfBar"></div>
+            </div>
+            <span class="eye-conf-pct" id="eyeConfPct">—</span>
+          </div>
+        </div>
+
+        <!-- Biomarker cards -->
+        <div class="eye-markers-grid" id="eyeMarkersGrid"></div>
+
+        <!-- Findings list -->
+        <div class="eye-findings-card glass-card">
+          <h4 class="findings-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Clinical Findings
+          </h4>
+          <ul class="findings-list" id="findingsList" role="list"></ul>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="eye-reco-card glass-card">
+          <h4 class="reco-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Clinical Recommendations
+          </h4>
+          <ul class="reco-list" id="recoList" role="list"></ul>
+        </div>
+
+      </div>
+
+      <!-- Pixel analysis data -->
+      <div class="pixel-data-card glass-card" id="pixelDataCard">
+        <h4 class="pixel-data-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+          Image Pixel Metrics (Raw Analysis)
+        </h4>
+        <div class="pixel-data-grid" id="pixelDataGrid"></div>
+      </div>
+
+      <div class="eye-result-actions">
+        <button class="btn btn-secondary" id="retryEyeBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 109-9M3 3v6h6"/></svg>
+          Try Another Image
+        </button>
+        <button class="btn btn-primary" id="combineResultsBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10"/></svg>
+          Also Do Health Form
+        </button>
+      </div>
+
+      <!-- Eye disclaimer -->
+      <div class="eye-disclaimer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        This analysis is a <strong>frontend image processing simulation for educational purposes only</strong>. It is not a clinical diagnostic tool. Real diabetic retinopathy screening requires certified ophthalmological AI systems and clinical review.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUGAR ANALYZER SECTION ===== -->
+  <section class="sugar-section" id="sugarSection" aria-labelledby="sugarHeading" style="display:none;">
+    <div class="section-header">
+      <div class="eye-section-badge" style="background:linear-gradient(135deg,rgba(220,38,38,.12),rgba(249,115,22,.12));color:#dc2626;border-color:rgba(220,38,38,.2);">
+        🩸 Detailed Blood Glucose Analysis
+      </div>
+      <h2 id="sugarHeading" class="section-title">Blood Sugar Level Analyzer</h2>
+      <p class="section-subtitle">Enter your glucose reading for a complete clinical breakdown, HbA1c estimate, meal-context interpretation and personalised advice</p>
+    </div>
+
+    <!-- Input Card -->
+    <div class="sa-input-card glass-card">
+      <div class="sa-input-grid">
+        <!-- Glucose input -->
+        <div class="sa-field-group">
+          <label for="saGlucose" class="form-label">
+            <span class="label-icon">🩸</span> Blood Glucose Level
+          </label>
+          <div class="sa-input-row">
+            <input type="number" id="saGlucose" class="form-input sa-big-input" placeholder="e.g. 126" min="20" max="700" aria-required="true" aria-describedby="saGlucose-error" />
+            <div class="sa-unit-toggle" role="group" aria-label="Unit">
+              <button class="sa-unit-btn active" id="unitMgdl" data-unit="mgdl">mg/dL</button>
+              <button class="sa-unit-btn" id="unitMmol" data-unit="mmol">mmol/L</button>
+            </div>
+          </div>
+          <span class="error-msg" id="saGlucose-error" role="alert" aria-live="polite"></span>
+        </div>
+        <!-- Meal context -->
+        <div class="sa-field-group">
+          <label for="saMealContext" class="form-label">
+            <span class="label-icon">🍽️</span> When was this reading taken?
+          </label>
+          <select id="saMealContext" class="form-input form-select">
+            <option value="fasting">Fasting (8+ hours since last meal)</option>
+            <option value="before_meal">Before a meal (2–4 hrs after last)</option>
+            <option value="after_meal_1h">1 hour after eating</option>
+            <option value="after_meal_2h">2 hours after eating</option>
+            <option value="random">Random / Unknown</option>
+          </select>
+        </div>
+        <!-- Age for HbA1c context -->
+        <div class="sa-field-group">
+          <label for="saAge" class="form-label">
+            <span class="label-icon">🎂</span> Your Age
+            <span class="optional-badge">Optional</span>
+          </label>
+          <input type="number" id="saAge" class="form-input" placeholder="e.g. 40" min="1" max="120" />
+        </div>
+        <!-- Diabetes status -->
+        <div class="sa-field-group">
+          <label for="saDiabetesStatus" class="form-label">
+            <span class="label-icon">📋</span> Diabetes Status
+          </label>
+          <select id="saDiabetesStatus" class="form-input form-select">
+            <option value="unknown">Not diagnosed / Unknown</option>
+            <option value="prediabetes">Prediabetes (told by doctor)</option>
+            <option value="type1">Type 1 Diabetes</option>
+            <option value="type2">Type 2 Diabetes</option>
+            <option value="gestational">Gestational Diabetes</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" id="saAnalyzeBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Analyze Sugar Level
+        </button>
+        <button class="btn btn-secondary" id="saResetBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 109-9M3 3v6h6"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Reference Chart -->
+    <div class="sa-reference-card glass-card">
+      <h3 class="sa-ref-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>
+        Blood Glucose Reference Ranges
+      </h3>
+      <div class="sa-ref-table" role="table" aria-label="Blood glucose reference ranges">
+        <div class="sa-ref-header" role="row">
+          <span role="columnheader">Category</span>
+          <span role="columnheader">Fasting</span>
+          <span role="columnheader">2-hr Post Meal</span>
+          <span role="columnheader">Random</span>
+          <span role="columnheader">HbA1c</span>
+        </div>
+        <div class="sa-ref-row normal" role="row">
+          <span role="cell"><span class="sa-ref-dot normal"></span>Normal</span>
+          <span role="cell">&lt; 100 mg/dL</span>
+          <span role="cell">&lt; 140 mg/dL</span>
+          <span role="cell">&lt; 140 mg/dL</span>
+          <span role="cell">&lt; 5.7%</span>
+        </div>
+        <div class="sa-ref-row prediabetes" role="row">
+          <span role="cell"><span class="sa-ref-dot prediabetes"></span>Prediabetes</span>
+          <span role="cell">100–125 mg/dL</span>
+          <span role="cell">140–199 mg/dL</span>
+          <span role="cell">140–199 mg/dL</span>
+          <span role="cell">5.7–6.4%</span>
+        </div>
+        <div class="sa-ref-row diabetes" role="row">
+          <span role="cell"><span class="sa-ref-dot diabetes"></span>Diabetes</span>
+          <span role="cell">≥ 126 mg/dL</span>
+          <span role="cell">≥ 200 mg/dL</span>
+          <span role="cell">≥ 200 mg/dL</span>
+          <span role="cell">≥ 6.5%</span>
+        </div>
+        <div class="sa-ref-row hypoglycemia" role="row">
+          <span role="cell"><span class="sa-ref-dot hypoglycemia"></span>Hypoglycemia</span>
+          <span role="cell">&lt; 70 mg/dL</span>
+          <span role="cell">&lt; 70 mg/dL</span>
+          <span role="cell">&lt; 70 mg/dL</span>
+          <span role="cell">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT PANEL (hidden until analyzed) -->
+    <div class="sa-result hidden" id="saResult" aria-live="polite" aria-atomic="true">
+
+      <!-- Gauge + Status -->
+      <div class="sa-top-grid">
+
+        <!-- Visual Gauge Card -->
+        <div class="sa-gauge-card glass-card" id="saGaugeCard">
+          <div class="sa-gauge-label">Blood Glucose</div>
+          <div class="sa-gauge-wrap" role="img" aria-label="Blood glucose gauge">
+            <canvas id="saGaugeCanvas" width="240" height="140" aria-hidden="true"></canvas>
+            <div class="sa-gauge-center">
+              <span class="sa-gauge-value" id="saGaugeValue">—</span>
+              <span class="sa-gauge-unit" id="saGaugeUnit">mg/dL</span>
+            </div>
+          </div>
+          <div class="sa-gauge-status" id="saGaugeStatus">—</div>
+          <div class="sa-gauge-zone" id="saGaugeZone">—</div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="sa-metrics-grid">
+          <div class="sa-metric-card glass-card">
+            <div class="sa-metric-icon">📊</div>
+            <div class="sa-metric-info">
+              <span class="sa-metric-label">Glucose Zone</span>
+              <span class="sa-metric-value" id="saZoneValue">—</span>
+              <span class="sa-metric-sub" id="saZoneSub">—</span>
+            </div>
+          </div>
+          <div class="sa-metric-card glass-card">
+            <div class="sa-metric-icon">🧪</div>
+            <div class="sa-metric-info">
+              <span class="sa-metric-label">Est. HbA1c</span>
+              <span class="sa-metric-value" id="saHba1c">—</span>
+              <span class="sa-metric-sub" id="saHba1cNote">—</span>
+            </div>
+          </div>
+          <div class="sa-metric-card glass-card">
+            <div class="sa-metric-icon">⏱️</div>
+            <div class="sa-metric-info">
+              <span class="sa-metric-label">Reading Context</span>
+              <span class="sa-metric-value" id="saContextVal">—</span>
+              <span class="sa-metric-sub" id="saContextSub">—</span>
+            </div>
+          </div>
+          <div class="sa-metric-card glass-card">
+            <div class="sa-metric-icon">🎯</div>
+            <div class="sa-metric-info">
+              <span class="sa-metric-label">Target Range</span>
+              <span class="sa-metric-value" id="saTargetVal">—</span>
+              <span class="sa-metric-sub" id="saTargetSub">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone Spectrum Bar -->
+      <div class="sa-spectrum-card glass-card">
+        <h4 class="sa-spectrum-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          Where You Fall on the Glucose Spectrum
+        </h4>
+        <div class="sa-spectrum-bar-wrap">
+          <div class="sa-spectrum-bar" role="img" aria-label="Glucose spectrum">
+            <div class="sa-spectrum-seg hypo">Hypo<br/>&lt;70</div>
+            <div class="sa-spectrum-seg normal">Normal<br/>70–99</div>
+            <div class="sa-spectrum-seg elevated">Elevated<br/>100–125</div>
+            <div class="sa-spectrum-seg prediabetes">Prediabetes<br/>126–199</div>
+            <div class="sa-spectrum-seg diabetes">Diabetes<br/>200–300</div>
+            <div class="sa-spectrum-seg critical">Critical<br/>&gt;300</div>
+            <div class="sa-spectrum-needle" id="saSpectrumNeedle" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="sa-spectrum-note" id="saSpectrumNote">—</div>
+      </div>
+
+      <!-- HbA1c Estimator Detail -->
+      <div class="sa-hba1c-card glass-card">
+        <h4 class="sa-hba1c-title">
+          🧪 Estimated HbA1c & 3-Month Average Glucose
+        </h4>
+        <div class="sa-hba1c-grid" id="saHba1cGrid"></div>
+        <p class="sa-hba1c-note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          HbA1c estimation uses the ADA formula: HbA1c = (glucose + 46.7) / 28.7. This provides a rough estimate only — a lab HbA1c test reflects actual 3-month average from red blood cell turnover.
+        </p>
+      </div>
+
+      <!-- Clinical Interpretation -->
+      <div class="sa-interp-grid">
+        <div class="sa-interp-card glass-card" id="saInterpCard">
+          <h4 class="sa-interp-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/></svg>
+            Clinical Interpretation
+          </h4>
+          <ul class="sa-interp-list" id="saInterpList" role="list"></ul>
+        </div>
+        <div class="sa-food-card glass-card">
+          <h4 class="sa-food-title">
+            🥗 Food & Lifestyle Advice
+          </h4>
+          <div class="sa-food-tabs">
+            <button class="sa-food-tab active" data-panel="eat">✅ Eat More</button>
+            <button class="sa-food-tab" data-panel="avoid">🚫 Avoid</button>
+            <button class="sa-food-tab" data-panel="lifestyle">🏃 Lifestyle</button>
+          </div>
+          <div class="sa-food-panel" id="saPanelEat"></div>
+          <div class="sa-food-panel hidden" id="saPanelAvoid"></div>
+          <div class="sa-food-panel hidden" id="saPanelLifestyle"></div>
+        </div>
+      </div>
+
+      <!-- What To Do Next -->
+      <div class="sa-action-card glass-card" id="saActionCard">
+        <h4 class="sa-action-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          What To Do Next
+        </h4>
+        <div class="sa-action-list" id="saActionList"></div>
+      </div>
+
+      <!-- Trend Log -->
+      <div class="sa-trend-card glass-card">
+        <div class="sa-trend-header">
+          <h4 class="sa-trend-title">📈 Reading History (This Session)</h4>
+          <button class="btn btn-secondary sa-clear-trend" id="saClearTrend" style="padding:0.4rem 0.9rem;font-size:0.8rem;">Clear</button>
+        </div>
+        <canvas id="saTrendCanvas" height="100" aria-label="Blood glucose trend chart"></canvas>
+        <p class="sa-trend-empty" id="saTrendEmpty">Add more readings to see your trend chart.</p>
+      </div>
+
+      <div class="eye-result-actions">
+        <button class="btn btn-secondary" id="saNewReadingBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+          Add Another Reading
+        </button>
+        <button class="btn btn-primary" id="saToHealthBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9"/></svg>
+          Full Health Assessment
+        </button>
+      </div>
+
+      <div class="eye-disclaimer" style="margin-top:1rem;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+        This analyzer is for <strong>educational purposes only</strong>. It does not replace professional medical advice or clinical laboratory testing. If you have symptoms of hypoglycemia or hyperglycemia, seek immediate medical attention.
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORM SECTION ===== -->
+  <section class="form-section" id="assessment" aria-labelledby="formHeading">
+    <div class="section-header">
+      <h2 id="formHeading" class="section-title">Health Assessment Form</h2>
+      <p class="section-subtitle">Fill in your details below for an accurate risk estimate</p>
+    </div>
+
+    <div class="form-card glass-card" role="form" aria-label="Diabetes risk assessment form">
+      <form id="riskForm" novalidate>
+
+        <!-- Row 1: Age & Gender -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="age" class="form-label">
+              <span class="label-icon">🎂</span> Age
+            </label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              class="form-input"
+              placeholder="e.g. 35"
+              min="1"
+              max="120"
+              aria-required="true"
+              aria-describedby="age-error"
+            />
+            <span class="error-msg" id="age-error" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="gender" class="form-label">
+              <span class="label-icon">👤</span> Gender
+            </label>
+            <select id="gender" name="gender" class="form-input form-select" aria-required="true" aria-describedby="gender-error">
+              <option value="">Select gender</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+              <option value="other">Other / Prefer not to say</option>
+            </select>
+            <span class="error-msg" id="gender-error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Row 2: Weight & Height -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="weight" class="form-label">
+              <span class="label-icon">⚖️</span> Weight (kg)
+            </label>
+            <input
+              type="number"
+              id="weight"
+              name="weight"
+              class="form-input"
+              placeholder="e.g. 70"
+              min="10"
+              max="400"
+              step="0.1"
+              aria-required="true"
+              aria-describedby="weight-error"
+            />
+            <span class="error-msg" id="weight-error" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="height" class="form-label">
+              <span class="label-icon">📏</span> Height (cm)
+            </label>
+            <input
+              type="number"
+              id="height"
+              name="height"
+              class="form-input"
+              placeholder="e.g. 170"
+              min="50"
+              max="300"
+              step="0.1"
+              aria-required="true"
+              aria-describedby="height-error"
+            />
+            <span class="error-msg" id="height-error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Row 3: Blood Sugar & Blood Pressure -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bloodSugar" class="form-label">
+              <span class="label-icon">🩸</span> Blood Sugar Level (mg/dL)
+            </label>
+            <input
+              type="number"
+              id="bloodSugar"
+              name="bloodSugar"
+              class="form-input"
+              placeholder="e.g. 120"
+              min="50"
+              max="600"
+              aria-required="true"
+              aria-describedby="bloodSugar-error"
+            />
+            <span class="error-msg" id="bloodSugar-error" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="bloodPressure" class="form-label">
+              <span class="label-icon">💓</span> Blood Pressure (mmHg)
+              <span class="optional-badge">Optional</span>
+            </label>
+            <input
+              type="number"
+              id="bloodPressure"
+              name="bloodPressure"
+              class="form-input"
+              placeholder="Systolic, e.g. 120"
+              min="50"
+              max="300"
+              aria-describedby="bloodPressure-error"
+            />
+            <span class="error-msg" id="bloodPressure-error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Row 4: Family History & Activity -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="familyHistory" class="form-label">
+              <span class="label-icon">👨‍👩‍👧</span> Family History of Diabetes
+            </label>
+            <select id="familyHistory" name="familyHistory" class="form-input form-select" aria-required="true" aria-describedby="familyHistory-error">
+              <option value="">Select option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+            <span class="error-msg" id="familyHistory-error" role="alert" aria-live="polite"></span>
+          </div>
+          <div class="form-group">
+            <label for="activity" class="form-label">
+              <span class="label-icon">🏃</span> Physical Activity Level
+            </label>
+            <select id="activity" name="activity" class="form-input form-select" aria-required="true" aria-describedby="activity-error">
+              <option value="">Select level</option>
+              <option value="low">Low (sedentary)</option>
+              <option value="medium">Medium (moderate exercise)</option>
+              <option value="high">High (active/athlete)</option>
+            </select>
+            <span class="error-msg" id="activity-error" role="alert" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary submit-btn" id="submitBtn" aria-label="Calculate diabetes risk">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            </svg>
+            Calculate Risk
+          </button>
+          <button type="button" class="btn btn-secondary reset-btn" id="resetBtn" aria-label="Reset form">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M3 12a9 9 0 109-9M3 3v6h6"/>
+            </svg>
+            Reset
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== PROGRESS BAR (calculating state) ===== -->
+  <div class="progress-overlay" id="progressOverlay" role="status" aria-label="Calculating results" aria-hidden="true">
+    <div class="progress-card glass-card">
+      <div class="progress-icon">🔍</div>
+      <p class="progress-label">Analyzing your health data...</p>
+      <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+        <div class="progress-bar-fill" id="progressBarFill"></div>
+      </div>
+      <p class="progress-pct" id="progressPct">0%</p>
+    </div>
+  </div>
+
+  <!-- ===== RESULT SECTION ===== -->
+  <section class="result-section hidden" id="resultSection" aria-live="polite" aria-atomic="true">
+    <div class="section-header">
+      <h2 class="section-title">Your Risk Assessment</h2>
+      <p class="section-subtitle">Based on the information you provided</p>
+    </div>
+
+    <div class="result-grid">
+
+      <!-- Risk Card -->
+      <div class="result-card glass-card risk-card" id="riskCard">
+        <div class="risk-label" id="riskEmoji" aria-hidden="true">🟢</div>
+        <div class="risk-level" id="riskLevel">Low Risk</div>
+        <div class="risk-score-wrap">
+          <span class="risk-score-label">Risk Score</span>
+          <span class="risk-score-value" id="riskScore">0</span>
+        </div>
+        <!-- Risk Meter -->
+        <div class="risk-meter" aria-label="Risk meter" role="img">
+          <div class="meter-track">
+            <div class="meter-fill" id="meterFill"></div>
+          </div>
+          <div class="meter-labels" aria-hidden="true">
+            <span>Low</span>
+            <span>Medium</span>
+            <span>High</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card glass-card">
+          <div class="stat-card-icon">📊</div>
+          <div class="stat-card-info">
+            <span class="stat-card-label">BMI</span>
+            <span class="stat-card-value" id="bmiValue">—</span>
+            <span class="stat-card-sub" id="bmiCategory">—</span>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-card-icon">🎂</div>
+          <div class="stat-card-info">
+            <span class="stat-card-label">Age Factor</span>
+            <span class="stat-card-value" id="ageFactor">—</span>
+            <span class="stat-card-sub" id="ageFactorNote">—</span>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-card-icon">🩸</div>
+          <div class="stat-card-info">
+            <span class="stat-card-label">Blood Sugar</span>
+            <span class="stat-card-value" id="sugarValue">—</span>
+            <span class="stat-card-sub" id="sugarCategory">—</span>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-card-icon">💓</div>
+          <div class="stat-card-info">
+            <span class="stat-card-label">Blood Pressure</span>
+            <span class="stat-card-value" id="bpValue">—</span>
+            <span class="stat-card-sub" id="bpCategory">—</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Score Breakdown -->
+      <div class="breakdown-card glass-card">
+        <h3 class="breakdown-title">Score Breakdown</h3>
+        <div class="breakdown-list" id="breakdownList" role="list" aria-label="Risk factor scores"></div>
+      </div>
+
+      <!-- Health Tips -->
+      <div class="tips-card glass-card" id="tipsCard">
+        <h3 class="tips-title">
+          <span aria-hidden="true">💡</span> Health Recommendations
+        </h3>
+        <ul class="tips-list" id="tipsList" role="list"></ul>
+      </div>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="result-actions">
+      <button class="btn btn-secondary" id="retakeBtn" aria-label="Retake the test">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path d="M3 12a9 9 0 109-9M3 3v6h6"/>
+        </svg>
+        Retake Test
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== DISCLAIMER ===== -->
+  <footer class="disclaimer" role="contentinfo">
+    <div class="disclaimer-inner">
+      <span class="disclaimer-icon" aria-hidden="true">⚠️</span>
+      <p>
+        <strong>Disclaimer:</strong> This tool is for educational purposes only and not a medical diagnosis.
+        Always consult a qualified healthcare professional for medical advice.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
